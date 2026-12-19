@@ -70,7 +70,7 @@ app.set("trust proxy", 1);
 
 app.use(
   session({
-    secret: "copa2026",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -85,47 +85,6 @@ app.get("/api/test", (req, res) => {
   res.json({
     message: "API da Copa funcionando",
   });
-});
-// rota de teste simples
-app.get("/supabase-test", async (req, res) => {
-  try {
-    const { data, error } = await supabase.from("app_data").select("*");
-
-    console.log(JSON.stringify(data, null, 2));
-
-    res.json(data);
-  } catch (err) {
-    res.status(500).json({
-      error: err.message,
-    });
-  }
-});
-
-app.get("/supabase-save-test", async (req, res) => {
-  try {
-    const { data, error } = await supabase
-      .from("app_data")
-      .update({
-        value: [
-          {
-            id: "1",
-            homeScore: "2",
-            awayScore: "1",
-          },
-        ],
-      })
-      .eq("key", "scores")
-      .select();
-
-    res.json({
-      data,
-      error,
-    });
-  } catch (err) {
-    res.status(500).json({
-      error: err.message,
-    });
-  }
 });
 
 // =====================================================
@@ -157,8 +116,6 @@ app.post("/login", (req, res) => {
           success: false,
         });
       }
-
-      console.log(req.session);
 
       res.json({
         success: true,
@@ -278,7 +235,7 @@ app.post("/save-thirds", requireAdmin, async (req, res) => {
 // quando o usuário não estiver autenticado.
 // =====================================================
 function requireAdmin(req, res, next) {
-  console.log("Sessão:", req.session);
+
   if (req.session.admin) {
     return next();
   }
@@ -302,7 +259,6 @@ app.post("/logout", (req, res) => {
 // VERIFICAÇÃO DE AUTENTICAÇÃO
 // =====================================================
 app.get("/check-auth", (req, res) => {
-  console.log(req.session);
   res.json({
     admin: !!req.session.admin,
   });

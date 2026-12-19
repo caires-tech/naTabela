@@ -10,7 +10,7 @@ Sistema web completo para simulação e gerenciamento da Copa do Mundo FIFA 2026
 
 ## 🌐 Acesso Online
 
-**Aplicação:** https://caires-tech.github.io/copa-do-mundo-2026/
+**Aplicação:** https://caires-tech.github.io/naTabela/
 
 ## 📸 Demonstração
 
@@ -166,13 +166,13 @@ copa-2026/
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/caires-tech/copa-do-mundo-2026.git
+git clone https://github.com/caires-tech/naTabela.git
 ```
 
 ### 2. Acessar a pasta
 
 ```bash
-cd copa-do-mundo-2026
+cd naTabela
 ```
 
 ### 3. Instalar as dependências
